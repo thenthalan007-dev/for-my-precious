@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>always complete you, Jeni 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fff9f7;  /* whitish pink background */
+            min-height: 100vh;
+            font-family: 'Georgia', 'Times New Roman', 'Palatino', 'Playfair Display', serif;
+            position: relative;
+            overflow-x: hidden;
+            /* petals will be absolutely positioned */
+        }
+
+        /* ---------- falling rose petals (infinite) ---------- */
+        .petals-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;  /* so buttons underneath are clickable */
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="%23ffb7c5" opacity="0.7" d="M20 5c-5 0-10 4-12 8-2 4-2 9 1 13 2 3 6 6 11 6s9-3 11-6c3-4 3-9 1-13-2-4-7-8-12-8z"/><path fill="%23ffa5b0" opacity="0.5" d="M20 9c-4 0-7 3-8.5 6-1.5 3-1 6 1 9 1.8 2.4 4.8 4 7.5 4 2.7 0 5.7-1.6 7.5-4 2-3 2.5-6 1-9-1.5-3-4.5-6-8.5-6z"/></svg>') no-repeat center/contain;
+            width: 25px;
+            height: 25px;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 5;
+        }
+
+        /* different sizes — small to medium rose petals */
+        .petal.size1 { width: 18px; height: 18px; }
+        .petal.size2 { width: 24px; height: 24px; }
+        .petal.size3 { width: 30px; height: 30px; }
+        .petal.size4 { width: 20px; height: 20px; }
+        .petal.size5 { width: 28px; height: 28px; }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20vh) rotate(0deg);
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* ---------- center white circular corner box ---------- */
+        .center-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            max-width: 85vw;  /* mobile friendly */
+            background: white;
+            border-radius: 40px 40px 40px 0;  /* circular corner: mostly round but one sharp? actually "circular corner box" = rounded. but to match 'circular corner' I do 40px/0 mix? let's do elegant: all corners rounded but left-bottom more? 'circular corner box' — I interpret as soft rounded rectangle. */
+            border-radius: 50px 50px 50px 10px; /* playful circular with unique corner */
+            box-shadow: 0 20px 30px rgba(255, 140, 170, 0.15);
+            padding: 2rem 1.8rem;
+            text-align: center;
+            z-index: 20;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 220, 220, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        /* Jeni sentence italic medium */
+        .jeni-sentence {
+            font-size: 1.5rem;
+            font-size: clamp(1.3rem, 6vw, 1.9rem);
+            font-style: italic;
+            font-weight: 500;
+            color: #633b3b;
+            line-height: 1.3;
+            margin-bottom: 1.8rem;
+            font-family: 'Georgia', 'Times New Roman', 'Playfair Display', serif;
+            letter-spacing: 0.5px;
+            word-break: break-word;
+        }
+
+        /* button container */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* base button style — both yes and no */
+        .btn {
+            border: none;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            padding: 0.4rem;
+            border-radius: 30px;
+            max-width: 120px;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        /* dog image style */
+        .dog-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.05));
+            border-radius: 50%;
+            background: rgba(255, 230, 235, 0.5);
+            padding: 8px;
+            transition: all 0.2s;
+        }
+
+        /* yes button specific: labrador happy heart eyes */
+        .yes-btn .dog-img {
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23f3d9b1"/><circle cx="30" cy="38" r="8" fill="white"/><circle cx="70" cy="38" r="8" fill="white"/><circle cx="34" cy="42" r="4" fill="black"/><circle cx="66" cy="42" r="4" fill="black"/><path fill="%23ff99aa" d="M45 28 L38 15 L52 15 Z" transform="rotate(10,45,28)"/><path fill="%23ff99aa" d="M55 28 L62 15 L48 15 Z" transform="rotate(-10,55,28)"/><ellipse cx="50" cy="65" rx="12" ry="7" fill="%23d2695a"/><path fill="%23ff4d6d" d="M30 52 Q40 70, 60 70 Q80 70, 70 52" opacity="0.8"/><text x="48" y="84" font-size="18" fill="%23b3414d" font-family="Arial" text-anchor="middle">❤️</text><text x="30" y="25" font-size="22" fill="%23ff1a4c">❤️</text><text x="62" y="25" font-size="22" fill="%23ff1a4c">❤️</text></svg>');
+        }
+
+        /* no button: labrador dog cry */
+        .no-btn .dog-img {
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ecd5b0"/><circle cx="30" cy="42" r="8" fill="white"/><circle cx="70" cy="42" r="8" fill="white"/><circle cx="34" cy="46" r="4" fill="black"/><circle cx="66" cy="46" r="4" fill="black"/><path fill="%23996666" d="M40 28 L33 15 L47 15 Z" transform="rotate(-5,40,28)"/><path fill="%23996666" d="M60 28 L67 15 L53 15 Z" transform="rotate(5,60,28)"/><ellipse cx="50" cy="68" rx="12" ry="6" fill="%23b2806b"/><path fill="%235c3b3b" d="M44 59 Q50 66, 56 59" stroke="%23442222" stroke-width="1.5" fill="%234d1a1a"/><circle cx="38" cy="58" r="3" fill="%2344aaff"/><circle cx="62" cy="58" r="3" fill="%2344aaff"/><text x="48" y="88" font-size="24" fill="%23336699" text-anchor="middle">😢</text><text x="28" y="28" font-size="26" fill="%234488cc">💧</text><text x="64" y="28" font-size="26" fill="%234488cc">💧</text></svg>');
+        }
+
+        .btn span {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #8b4b4b;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 240, 0.7);
+            padding: 5px 14px;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            font-style: italic;
+        }
+
+        /* ----- no button movable (absolute inside body, NOT clickable) ----- */
+        .movable-no {
+            position: fixed;
+            z-index: 50;
+            cursor: default;  /* not clickable */
+            pointer-events: none;  /* completely non-clickable, moves freely */
+            transition: left 0.4s ease, top 0.4s ease;
+            filter: drop-shadow(0 8px 12px rgba(255, 120, 140, 0.2));
+            will-change: left, top;
+            max-width: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 6px 6px 10px;
+            border-radius: 60px 60px 60px 0;
+            border: 1px solid rgba(255, 200, 200, 0.6);
+        }
+
+        .movable-no .dog-img {
+            width: 75px;
+            height: 75px;
+        }
+
+        .movable-no span {
+            font-size: 1rem;
+            background: rgba(255, 240, 240, 0.9);
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: #7a4c4c;
+        }
+
+        /* pop & message - hidden by default */
+        .pop-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 2.2rem;
+            border-radius: 80px 20px 80px 20px;
+            box-shadow: 0 0 40px rgba(255, 120, 150, 0.3);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border: 2px solid white;
+            max-width: 80vw;
+            text-align: center;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .pop-rose {
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 0.6rem;
+            filter: drop-shadow(0 8px 10px rgba(200, 100, 120, 0.3));
+        }
+
+        .pop-text {
+            font-size: 2rem;
+            font-size: clamp(1.6rem, 8vw, 2.5rem);
+            font-style: italic;
+            font-weight: 600;
+            color: #912f3c;
+            text-shadow: 2px 2px 0 rgba(255, 220, 220, 0.6);
+            font-family: 'Georgia', serif;
+        }
+
+        .close-pop {
+            margin-top: 20px;
+            background: white;
+            border: 1px solid #ffa5a5;
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #a14a4a;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-pop:hover {
+            background: #ffe2e2;
+        }
+
+        /* hidden overlay to block clicks if needed? */
+        .overlay-blur {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 220, 220, 0.2);
+            backdrop-filter: blur(2px);
+            z-index: 90;
+            display: none;
+        }
+
+        /* mobile tweaks */
+        @media (max-width: 600px) {
+            .center-box {
+                width: 85vw;
+                padding: 1.8rem 1rem;
+            }
+            .jeni-sentence {
+                font-size: 1.4rem;
+            }
+            .btn .dog-img {
+                width: 70px;
+                height: 70px;
+            }
+            .movable-no .dog-img {
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- infinite rose petals background -->
+    <div class="petals-container" id="petal-container"></div>
+
+    <!-- main white circular corner box (center) -->
+    <div class="center-box">
+        <div class="jeni-sentence">
+            you always complete me<br>Jeni
+        </div>
+        <div class="buttons">
+            <!-- YES button: happy labrador heart eyes — clickable -->
+            <button class="btn yes-btn" id="yesBtn">
+                <img class="dog-img" alt="Happy labrador heart eyes">
+                <span>YES</span>
+            </button>
+            <!-- the NO button is NOT here; it will be the movable one floating around -->
+        </div>
+    </div>
+
+    <!-- movable NO button – labrador cry, moves around, NOT clickable -->
+    <div class="movable-no" id="movableNo">
+        <img class="dog-img" alt="Crying labrador">
+        <span>NO</span>
+    </div>
+
+    <!-- Pop message after clicking YES: rose + Love you always Precious gem -->
+    <div class="pop-message" id="popMessage">
+        <div class="pop-rose">🌹🌸🌺</div>
+        <div class="pop-text">Love you always<br>Precious gem</div>
+        <button class="close-pop" id="closePopBtn">close</button>
+    </div>
+    <div class="overlay-blur" id="overlayBlur"></div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ---------- 1. generate infinite falling rose petals (small to medium) ----------
+            const petalContainer = document.getElementById('petal-container');
+            const petalCount = 40; // optimized for performance, still plenty
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                // random size among small/medium
+                const sizeClass = 'size' + (Math.floor(Math.random() * 5) + 1); // size1-5
+                petal.classList.add(sizeClass);
+                // random left position
+                petal.style.left = Math.random() * 100 + '%';
+                // random animation duration between 8s and 20s for variation
+                petal.style.animationDuration = (Math.random() * 12 + 8) + 's';
+                // random delay so they don't all start together
+                petal.style.animationDelay = (Math.random() * -20) + 's'; 
+                // slight horizontal variation
+                petal.style.transform = `rotate(${Math.random() * 90}deg)`;
+                petalContainer.appendChild(petal);
+            }
+
+            // ---------- 2. movable NO button – labrador cry, not clickable, moves around website ----------
+            const noBtn = document.getElementById('movableNo');
+            // ensure it's NOT clickable
+            noBtn.style.pointerEvents = 'none';
+            // set initial random position (avoid hiding center box)
+            function setInitialNoPosition() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                // place somewhere not overlapping central box heavily (roughly)
+                let left = 10, top = 20;
+                if (w > 500) {
+                    left = Math.random() * (w - 150);
+                    top = Math.random() * (h - 150);
+                }
+                noBtn.style.left = left + 'px';
+                noBtn.style.top = top + 'px';
+            }
+            setInitialNoPosition();
+
+            // move the NO button every 1.2 seconds to a new random position (within viewport)
+            function moveNoButton() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                const btnWidth = noBtn.offsetWidth || 100;
+                const btnHeight = noBtn.offsetHeight || 120;
+                // ensure within edges
+                let newLeft = Math.random() * (w - btnWidth - 10);
+                let newTop = Math.random() * (h - btnHeight - 10);
+                // avoid extreme edges
+                newLeft = Math.max(5, Math.min(newLeft, w - btnWidth - 5));
+                newTop = Math.max(5, Math.min(newTop, h - btnHeight - 5));
+                noBtn.style.left = newLeft + 'px';
+                noBtn.style.top = newTop + 'px';
+            }
+
+            // move immediately then every 1s
+            moveNoButton();
+            const moveInterval = setInterval(moveNoButton, 1000);
+
+            // ---------- 3. yes button click: rose pop + love message ----------
+            const yesBtn = document.getElementById('yesBtn');
+            const popMsg = document.getElementById('popMessage');
+            const overlay = document.getElementById('overlayBlur');
+            const closeBtn = document.getElementById('closePopBtn');
+
+            function showPop() {
+                popMsg.style.display = 'flex';
+                overlay.style.display = 'block';
+                // also create some extra falling roses? Already infinite, but we can add a burst of petals? The request says "after clicking a rose pop and Love you always Precious gem have to come." So we show rose pop message. We'll also optionally generate a big rose emoji.
+                // we already have rose emoji inside pop, perfect.
+                // but maybe also generate a few floating petals?
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        const burstPetal = document.createElement('div');
+                        burstPetal.classList.add('petal', 'size2');
+                        burstPetal.style.left = (yesBtn.getBoundingClientRect().left + 20) + 'px';
+                        burstPetal.style.top = (yesBtn.getBoundingClientRect().top - 10) + 'px';
+                        burstPetal.style.animationDuration = '2s';
+                        burstPetal.style.animationName = 'fall';
+                        burstPetal.style.position = 'fixed';
+                        burstPetal.style.zIndex = '999';
+                        document.body.appendChild(burstPetal);
+                        setTimeout(() => burstPetal.remove(), 2000);
+                    }, i * 100);
+                }
+            }
+
+            yesBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                showPop();
+            });
+
+            // close pop
+            function hidePop() {
+                popMsg.style.display = 'none';
+                overlay.style.display = 'none';
+            }
+
+            closeBtn.addEventListener('click', hidePop);
+            overlay.addEventListener('click', hidePop);
+
+            // ---------- 4. reposition movable No on window resize, ensure it stays inside ----------
+            window.addEventListener('resize', function() {
+                moveNoButton();
+            });
+
+            // also re-position no button if page scroll? but fixed, so fine.
+
+            // ---------- 5. mobile optimization: ensure text is not too small, buttons do not overflow. also no zoom issues ----------
+            // viewport already set. 
+            // prevent pull-to-refresh or touchmove on petals? but no need.
+
+            // additional: the NO button should never be clickable (already pointer-events:none)
+            // the Yes button remains clickable.
+
+            // fallback: if someone taps on "no" movable area, it does nothing. Good.
+
+            // final: Ensure no button content loads. In case svg inline doesn't show, we already set via content but we can also set img src as fallback? but it's inline svg, all good.
+            // we are using .dog-img styling with content url; it's well supported.
+
+            // double-check: the .no-btn inside .movable-no has .dog-img, and we set base style for .no-btn .dog-img? Actually .movable-no uses same class dog-img, but we also set .no-btn .dog-img in CSS. But .movable-no does not have .no-btn class, but we can set the image independently. To ensure cry dog appears in movable no, I set a specific style .movable-no .dog-img to use same cry svg? Actually we haven't defined .movable-no .dog-img content. We used global .no-btn .dog-img, but our movable div only has class 'movable-no' and inner img with dog-img. Let's assign same crying SVG via style.
+            // Quick fix: set directly in style for .movable-no .dog-img
+            const styleSheet = document.createElement("style");
+            styleSheet.innerHTML = `
+                .movable-no .dog-img {
+                    content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23ecd5b0"/><circle cx="30" cy="42" r="8" fill="white"/><circle cx="70" cy="42" r="8" fill="white"/><circle cx="34" cy="46" r="4" fill="black"/><circle cx="66" cy="46" r="4" fill="black"/><path fill="%23996666" d="M40 28 L33 15 L47 15 Z" transform="rotate(-5,40,28)"/><path fill="%23996666" d="M60 28 L67 15 L53 15 Z" transform="rotate(5,60,28)"/><ellipse cx="50" cy="68" rx="12" ry="6" fill="%23b2806b"/><path fill="%235c3b3b" d="M44 59 Q50 66, 56 59" stroke="%23442222" stroke-width="1.5" fill="%234d1a1a"/><circle cx="38" cy="58" r="3" fill="%2344aaff"/><circle cx="62" cy="58" r="3" fill="%2344aaff"/><text x="48" y="88" font-size="24" fill="%23336699" text-anchor="middle">😢</text><text x="28" y="28" font-size="26" fill="%234488cc">💧</text><text x="64" y="28" font-size="26" fill="%234488cc">💧</text></svg>');
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            // also ensure yes button dog shows heart eyes
+            const yesStyle = document.createElement("style");
+            yesStyle.innerHTML = `
+                .yes-btn .dog-img {
+                    content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="%23f3d9b1"/><circle cx="30" cy="38" r="8" fill="white"/><circle cx="70" cy="38" r="8" fill="white"/><circle cx="34" cy="42" r="4" fill="black"/><circle cx="66" cy="42" r="4" fill="black"/><path fill="%23ff99aa" d="M45 28 L38 15 L52 15 Z" transform="rotate(10,45,28)"/><path fill="%23ff99aa" d="M55 28 L62 15 L48 15 Z" transform="rotate(-10,55,28)"/><ellipse cx="50" cy="65" rx="12" ry="7" fill="%23d2695a"/><path fill="%23ff4d6d" d="M30 52 Q40 70, 60 70 Q80 70, 70 52" opacity="0.8"/><text x="48" y="84" font-size="18" fill="%23b3414d" font-family="Arial" text-anchor="middle">❤️</text><text x="30" y="25" font-size="22" fill="%23ff1a4c">❤️</text><text x="62" y="25" font-size="22" fill="%23ff1a4c">❤️</text></svg>');
+                }
+            `;
+            document.head.appendChild(yesStyle);
+        })();
+    </script>
+
+    <!-- minor addition: fix dog images on very old browsers? but fine. -->
+    <!-- also ensure the NO button is never clickable, even if some pointer-events miss -->
+    <div style="display: none;">interactivity</div>
+</body>
+</html>
